@@ -8,7 +8,7 @@ API replacements: `.agents/skills/tic-neoforge-mapping/SKILL.md`.
 - Access transformers: 213 lines (Tinkers) + 113 (Mantle) to convert to access wideners.
 
 ## Hard parts, highest risk first
-1. **Fluids and transfer.** Porting Lib has `FluidStack`, `FluidType`, `FluidIngredient`, `FluidTank`, but transfer is Fabric `Storage<FluidVariant>`: no `IFluidHandler`/`FluidAction`. `int` mB becomes `long` droplets (proposed, see CONTEXT.md). About 64 files use `FluidAction`; amounts also appear in recipes, datagen, GUIs and config.
+1. **Fluids and transfer.** Porting Lib has `FluidStack`, `FluidType`, `FluidIngredient`, `FluidTank`, but transfer is Fabric `Storage<FluidVariant>`: no `IFluidHandler`/`FluidAction`. Internal amounts stay mB; the boundary converts ×81 to `long` droplets and moves whole mB only. About 64 files use `FluidAction`; amounts also appear in recipes, datagen, GUIs and config.
 2. **Item and block extension methods** (Tinkers override counts):
 
 | Method | Count | Replacement |

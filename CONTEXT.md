@@ -5,7 +5,7 @@ Updated: 2026-12-03
 Port Mantle to Fabric (phase 1 in docs/porting-plan.md).
 
 ## Status (done / in progress / blocked)
-- Done: both repos cloned with history, branch `fabric/1.21.1`, remotes set, push disabled.
+- Done: both repos cloned with history, branch `fabric/1.21.1`, private `origin` on GitHub, upstream push disabled.
 - Done (phase 0): Fabric Loom skeleton; `./gradlew build` passes in both repos.
 - Done: Mantle baseline `./gradlew compileJava -PfullSources` = 932 errors in about 168 of 603 files (2026-12-03). 383 are missing `net.neoforged` packages; most of the rest are the symbols those provided.
 - Not done: no game code ported; `runClient`/`runServer` never run.
@@ -15,8 +15,7 @@ Port Mantle to Fabric (phase 1 in docs/porting-plan.md).
 1. Phase 1, step 1: registries (docs/porting-plan.md).
 
 ## Open questions
-- Publish to GitHub (fork or new repo)? Needs approval.
-- Fluid units, decide before phase 3. (a) Droplets everywhere (proposed): native Fabric amounts, every fluid amount in data JSON and datagen changes. (b) mB inside, ×81 only at the Transfer API boundary: data files untouched, amounts that are not multiples of 81 droplets need rounding rules.
+- Make the GitHub repos public? Needs approval.
 
 ## Gotchas (non-obvious things a new session must know)
 - Without `-PfullSources` only `src/fabric` is built: a green build says nothing about ported code.

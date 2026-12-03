@@ -14,12 +14,12 @@ Gradle must run on **JDK 25** (Loom 1.19 requires it); code compiles with `--rel
 - Keep mod ids `tconstruct` / `mantle`, packages `slimeknights.*`, registry names and data paths.
 - One source set (common and client together), as upstream.
 - Follow upstream formatting (`.editorconfig`). Keep diffs against `neotinkers` small: replace loader glue, do not refactor.
-- Fluid amounts are Fabric droplets (`long`), see docs/decisions.md.
+- Fluid amounts are Tinkers mB; convert ×81 only at the Fabric Transfer API boundary, see docs/decisions.md.
 - Versions live in `gradle.properties`.
 
 ## Boundaries
 - Never: commit secrets, edit `src/generated` by hand, add dependencies without asking.
-- Never push, fork or publish without the user's approval. Push URLs of all remotes are `DISABLED`.
+- Never push, fork or publish without the user's approval. `origin` is the private repo; upstream push URLs are `DISABLED`.
 - Do not copy GPL code (for example `Sukvii/TinkersConstruct-1.21.1`).
 - Keep `LICENSE` and `assets/tconstruct/sounds/_credits.txt`.
 

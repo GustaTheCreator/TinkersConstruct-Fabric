@@ -10,7 +10,7 @@ description: Translate NeoForge 1.21.1 APIs to Fabric API and Porting Lib in the
 |---|---|
 | `DeferredRegister/Holder/Item/Block` | `PL.registry.*`; call `register()` from the entrypoint, no event bus |
 | `DeferredRegister` for custom registries | `PL.registry.RegistryBuilder` or Fabric `FabricRegistryBuilder`, `DynamicRegistries` |
-| `FluidStack`, `FluidType` | `PL.fluids.*` (`long` droplets; unit choice still open, see CONTEXT.md) |
+| `FluidStack`, `FluidType` | `PL.fluids.*` (`long` droplets; Tinkers stays in mB, ×81 at the boundary, whole mB only) |
 | `IFluidHandler`, `FluidAction` | Fabric `Storage<FluidVariant>` + `Transaction`; simulate = do not commit |
 | `FluidTank` | `PL.transfer.fluid.FluidTank` (a Fabric storage) |
 | `IItemHandler`, `ItemStackHandler` | `PL.transfer.item.ItemStackHandler`; Fabric `ItemStorage` |

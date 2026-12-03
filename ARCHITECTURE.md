@@ -31,7 +31,7 @@ Melt: item → melting recipe → fluid in smeltery → faucet → casting table
 None at runtime. Build repositories: Fabric, Parchment, `mvn.devos.one`, jitpack (one artifact).
 
 ## Constraints and trade-offs (link docs/decisions.md)
-- Fabric Transfer API replaces NeoForge capabilities; amounts in droplets (proposed, see CONTEXT.md), transactions instead of `FluidAction.SIMULATE`.
+- Fabric Transfer API replaces NeoForge capabilities; internal amounts stay in mB and convert ×81 at the boundary, transactions instead of `FluidAction.SIMULATE`.
 - Vanilla never calls NeoForge item/block extension methods: each needs a Porting Lib interface, a Fabric API hook or a mixin.
 
 ## Directory layout

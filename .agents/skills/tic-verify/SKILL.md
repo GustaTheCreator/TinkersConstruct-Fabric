@@ -9,7 +9,7 @@ Cheapest first. None of this is configured yet; add the setup with the first por
 1. **Compile + boot:** `./gradlew runServer` (user must accept EULA), then `run/logs/latest.log`: grep `Mixin`, `ERROR`, `Missing`.
 2. **Unit tests** for pure logic and codecs: `testImplementation "net.fabricmc:fabric-loader-junit:${loader_version}"`, `useJUnitPlatform()`; registry access needs vanilla bootstrap.
 3. **Server GameTests** for blocks, recipes, fluids, tools: `fabric-gametest` entrypoint, class implements `FabricGameTest`, run config with `-Dfabric-api.gametest`. Client GameTests do not exist on 1.21.1.
-4. **Client by agent:** `denfry/mcpfabric` (MIT; mod already in the user's v4.1 instance) as `modLocalRuntime` in `runClient`, MCP server `npx -y mcpfabric-mcp-server`. Log, crash and registry tools need `enableDevTools`, screen clicks need `enableUiControl`; turn them on in the dev run only. Needs a game that boots. Installing it or registering the server needs approval.
+4. **Client by agent:** `denfry/mcpfabric` (MIT) as `modLocalRuntime` in `runClient`, MCP server `npx -y mcpfabric-mcp-server`. Log, crash and registry tools need `enableDevTools`, screen clicks need `enableUiControl`; turn them on in the dev run only. Needs a game that boots. Installing it or registering the server needs approval.
 5. **Real modpack:** `prismlauncher.exe --launch <instance> --world <save>`; launches only, so read `logs/latest.log` afterwards. Copying jars into the user's instance needs approval.
 
 ## Debugging aids
