@@ -5,8 +5,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jetbrains.annotations.VisibleForTesting;
+import slimeknights.mantle.network.NetworkWrapper;
 import slimeknights.mantle.network.packet.ISimplePacket;
-import slimeknights.mantle.util.JsonHelper;
 import slimeknights.tconstruct.common.config.Config;
 import slimeknights.tconstruct.common.network.TinkerNetwork;
 
@@ -16,7 +16,7 @@ public class JsonUtils {
 
   /** Called when the player logs in to send packets */
   public static void syncPackets(OnDatapackSyncEvent event, ISimplePacket... packets) {
-    JsonHelper.syncPackets(event, TinkerNetwork.getInstance(), packets);
+    NetworkWrapper.syncPackets(event, TinkerNetwork.getInstance(), packets);
   }
 
   /** Creates a JSON object with the given key set to a resource location */

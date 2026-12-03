@@ -17,3 +17,7 @@
 2026-12-03 — Forward Porting Lib `BlockToolModificationEvent` to `StrippableLogBlock` — the Porting Lib axe hook only fires the event.
 2026-12-03 — Widen `WoodType.register` and `BlockSetType.register` with a Mantle access widener — both are private in vanilla and public on NeoForge.
 2026-12-03 — Port the menu, argument type and fluid register wrappers with their first caller — menus need a typed payload codec, Fabric argument registration already writes the registry, fluids belong to phase 1d.
+2026-12-03 — `slimeknights.mantle.Mantle` keeps only loader-independent statics; setup lives in `MantleFabric` and each ported slice adds its registrations back — the NeoForge `@Mod` wiring cannot compile on Fabric, and upstream keeps the full list.
+2026-12-03 — Datapack sync helpers moved from `JsonHelper` to `NetworkWrapper` — `JsonHelper` is needed by recipe loading, while networking is ported in phase 1d.
+2026-12-03 — Use Porting Lib condition, ingredient and loot APIs and register directly into its registries — they keep the NeoForge shape, and reading the registry field creates it regardless of entrypoint order.
+2026-12-03 — Do not register the `mantle:set_fluid` loot function or the `potion_display`, `fluid_container`, `item_name` and `nbt_name` ingredients yet — fluid ones wait for phase 1d, the others for their first caller.
