@@ -56,3 +56,9 @@ options.txt
 /ops.json
 /whitelist.json
 src/generated/resources/.cache/*
+
+# local junction to .agents/skills
+.claude/skills
+
+# generated code graph
+graphify-out/

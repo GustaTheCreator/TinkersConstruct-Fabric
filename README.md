@@ -1,3 +1,7 @@
+> [!NOTE]
+> Branch `fabric/1.21.1`: unofficial, unfinished **Fabric** port based on [Neo Tinkers'](https://github.com/vancevoj/neotinkers); nothing here is playable yet. See [CONTEXT.md](CONTEXT.md). The text below is the base project's README.
+> Credits: SlimeKnights (MIT), vancevoj (MIT), Porting Lib (LGPL-2.1, bundled jar-in-jar). Sound attributions: `src/main/resources/assets/tconstruct/sounds/_credits.txt`.
+
 ![Neo Tinkers'](.github/images/banner.png)
 
 # Neo Tinkers'

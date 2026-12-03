@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "tconstruct",
+  "version": "${version}",
+  "name": "Tinkers' Construct (Fabric port)",
+  "description": "Unofficial work-in-progress Fabric port. Not affiliated with SlimeKnights.",
+  "authors": ["SlimeKnights"],
+  "contributors": ["vancevoj"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["slimeknights.tconstruct.fabric.TConstructFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.7",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
