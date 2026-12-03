@@ -5,7 +5,7 @@ description: Build and measure the Tinkers/Mantle Fabric port with Gradle and Lo
 # Build
 
 ## Commands (Git Bash; set JAVA_HOME to a JDK 25)
-- Gate: `./gradlew build` in `../Mantle`, then here. Builds `src/fabric` only.
+- Gate: `./gradlew build` in `../Mantle`, then here. Builds the scope listed in each `build.gradle`.
 - Count: `./gradlew compileJava -PfullSources --console=plain > ../baseline.log 2>&1`, then read the `N errors` line.
 - Biggest buckets: `grep -oE 'error: .*' ../baseline.log | sort | uniq -c | sort -rn | head`
 - Missing symbols follow missing packages: fix `package ... does not exist` first.
@@ -23,6 +23,7 @@ description: Build and measure the Tinkers/Mantle Fabric port with Gradle and Lo
 - Never commit machine paths (`org.gradle.java.home` belongs in `~/.gradle/gradle.properties`).
 - Porting Lib bump: all modules share `port_lib_version`.
 - A new module goes into `port_lib_modules`; a new non-Porting-Lib dependency needs the user's approval.
+- Fabric Loader silently skips a bundled mod with a missing dependency, and the dev classpath hides it. After changing `port_lib_modules`, boot the built jar outside dev and check the loaded mod list.
 - Do not accept the Minecraft EULA for the user (`runServer` needs it).
 
 Handoff: errors that are API differences → `tic-neoforge-mapping`; build green and behaviour unproven → `tic-verify`.

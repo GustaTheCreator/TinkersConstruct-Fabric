@@ -9,3 +9,11 @@
 2026-12-03 — Loom 1.19.7, Gradle 9.8.2 on JDK 25, `--release 21` — Loom 1.19 requires a Java 25 build JVM.
 2026-12-03 — Keep mod ids, packages and one source set — smaller diff against the base, easier updates.
 2026-12-03 — Sibling repos with full history; pushed only to private GitHub repos (`origin`), upstream push URLs disabled — nothing public without approval.
+2026-12-03 — Made both Fabric repositories public on GitHub — the owner approved public access to the work-in-progress ports.
+2026-12-03 — Compile ported Mantle classes in place with a temporary Gradle include list — each slice stays buildable while Java packages and file locations remain stable for upstream updates.
+2026-12-03 — Bundle Porting Lib `gui_utils`, `gametest` and `render_types` in both mods — `base`, `core` and `model_loader` depend on them, and without them 22 bundled modules were silently not loaded outside the dev environment.
+2026-12-03 — Ported Mantle register wrappers expose `register()` without an event bus — Porting Lib registers immediately, so the initializer sets the order.
+2026-12-03 — Add Mantle sign blocks to the vanilla sign block entity types as well as `mantle:sign` / `mantle:hanging_sign` — vanilla validates the state against the type the sign constructor passes up, NeoForge does not.
+2026-12-03 — Forward Porting Lib `BlockToolModificationEvent` to `StrippableLogBlock` — the Porting Lib axe hook only fires the event.
+2026-12-03 — Widen `WoodType.register` and `BlockSetType.register` with a Mantle access widener — both are private in vanilla and public on NeoForge.
+2026-12-03 — Port the menu, argument type and fluid register wrappers with their first caller — menus need a typed payload codec, Fabric argument registration already writes the registry, fluids belong to phase 1d.

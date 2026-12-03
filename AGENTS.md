@@ -5,7 +5,7 @@ Unofficial Fabric port of Tinkers' Construct 3 for Minecraft 1.21.1, built from 
 ## Commands
 Gradle must run on **JDK 25** (Loom 1.19 requires it); code compiles with `--release 21`.
 - Install: none (Gradle wrapper)
-- Run: `./gradlew runClient` / `./gradlew runServer` (not exercised yet)
+- Run: `./gradlew runClient` / `./gradlew runServer`; verify the game process uses Java 21
 - Test: `./gradlew build` (must pass before a task is done)
 - Remaining work: `./gradlew compileJava -PfullSources` (expected to fail until the port is complete; record the error count in CONTEXT.md)
 
@@ -19,7 +19,7 @@ Gradle must run on **JDK 25** (Loom 1.19 requires it); code compiles with `--rel
 
 ## Boundaries
 - Never: commit secrets, edit `src/generated` by hand, add dependencies without asking.
-- Never push, fork or publish without the user's approval. `origin` is the private repo; upstream push URLs are `DISABLED`.
+- Never push, fork or publish without the user's approval. `origin` is the public GitHub repo; upstream push URLs are `DISABLED`.
 - Do not copy GPL code (for example `Sukvii/TinkersConstruct-1.21.1`).
 - Keep `LICENSE` and `assets/tconstruct/sounds/_credits.txt`.
 

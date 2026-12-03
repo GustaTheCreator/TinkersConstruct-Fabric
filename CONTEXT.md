@@ -5,20 +5,24 @@ Updated: 2026-12-03
 Port Mantle to Fabric (phase 1 in docs/porting-plan.md).
 
 ## Status (done / in progress / blocked)
-- Done: both repos cloned with history, branch `fabric/1.21.1`, private `origin` on GitHub, upstream push disabled.
+- Done: both repos cloned with history, branch `fabric/1.21.1`, public `origin` on GitHub, upstream push disabled.
 - Done (phase 0): Fabric Loom skeleton; `./gradlew build` passes in both repos.
-- Done: Mantle baseline `./gradlew compileJava -PfullSources` = 932 errors in about 168 of 603 files (2026-12-03). 383 are missing `net.neoforged` packages; most of the rest are the symbols those provided.
-- Not done: no game code ported; `runClient`/`runServer` never run.
+- Done (phase 1a implementation): Fabric registers Mantle's existing `mantle:resource_or_tag_key` argument. The remapped JAR includes the argument and its serializer as Java 21 classes.
+- Verified: both default builds pass. Mantle's Java 21 headless GameTest passed for registry lookup, resource and tag parsing, invalid input, and command packet encoding/decoding. A bundled Porting Lib self-test failed separately.
+- Done (phase 1a runtime gate, 2026-12-03): Java 21 dedicated server (loader 0.20.1, Fabric API 0.116.18, Mantle jar, temporary test-command mod) reached `Done` with `mantle:resource_or_tag_key` registered. A client in a temporary Prism instance (Mantle, Fabric API, mcpfabric 1.1.0; no test mod) joined and ran the test commands: resource ID and `#` tag parsed correctly, invalid input was rejected, no client errors. The server logged one `No key layers in MapLike[{}]` error at startup (judged to come from the test server's flat-world settings). Temporary instance and server were deleted afterwards. Evidence: `../evidence/phase-1a-2026-12-03/`; test-driving notes are in the Obsidian note `Mod debugging tools`.
+- Done (phase 1b, 2026-12-03): block, block item, block entity, entity, enum, attribute, effect and potion register wrappers and their holder objects, plus signs, burnable items, spawn eggs and log stripping. Menu, argument type and fluid wrappers are not ported.
+- Verified (phase 1b): both default builds pass. A dev-only consumer mod on a Java 21 dedicated server passed 25/25 checks on a saved world (24/24 on a fresh one). A temporary Prism client joined, received the test sign chunks and rendered the test mob; no crash. Not tested: sign editing and rendering, block models (assets are not packaged yet), item use by the player. Evidence: `../evidence/phase-1b-2026-12-03/`.
+- Mantle baseline: `./gradlew compileJava -PfullSources` reports 886 errors after phase 1b (932 before). Tinkers gameplay code is still unported.
 - Code graphs (AST only) in `graphify-out/` of both repos, git-ignored; refresh with `graphify update .`.
 
 ## Next steps
-1. Phase 1, step 1: registries (docs/porting-plan.md).
-
-## Open questions
-- Make the GitHub repos public? Needs approval.
+1. Phase 1c: conditions, ingredients and `mantle:smelting` (Phase 1 implementation sequence in docs/porting-plan.md).
+2. `MenuTypeDeferredRegister` with the first real menu caller.
 
 ## Gotchas (non-obvious things a new session must know)
-- Without `-PfullSources` only `src/fabric` is built: a green build says nothing about ported code.
+- The default Mantle build compiles a subset of upstream classes selected in `build.gradle`. The default Tinkers build still compiles only `src/fabric`.
+- Fabric Loader silently skips a bundled mod with an unmet dependency, and the dev classpath hides it. After changing `port_lib_modules`, boot the remapped jar outside the dev environment and check the mod list.
+- Mantle signs have no client renderer until phase 1e, so they are invisible in game.
 - Porting Lib 1.21.1 exists only on `https://mvn.devos.one/snapshots`; `client_events` pulls `com.github.Chocohead:Fabric-ASM` from jitpack.
 - `Mantle/net/neoforged/.../AttachmentType.java` at the Mantle repo root is a tracked upstream file outside the source sets.
 - Upstream history of `neotinkers`/`neomantle` is rewritten (merge base with SlimeKnights is from 2018): upstream updates arrive by pulling from `neotinkers`, not from `slimeknights`.
